@@ -1,0 +1,96 @@
+public class ArrayLinkedListSimulation {
+
+  
+    private int[] arr;  
+    private int size;   
+
+   
+    public ArrayLinkedListSimulation(int capacity) {
+        arr = new int[capacity];
+        size = 0;
+    }
+
+    
+    public void add(int value) {
+        if (size == arr.length) {
+            expandArray();
+        }
+        arr[size++] = value;
+        System.out.println("Added: " + value);
+    }
+
+    
+    private void expandArray() {
+        int[] newArr = new int[arr.length * 2];
+        for (int i = 0; i < arr.length; i++) {
+            newArr[i] = arr[i];
+        }
+        arr = newArr;
+        System.out.println("Array expanded to size: " + arr.length);
+    }
+
+    
+    public int poll() {
+        if (size == 0) return -1;
+        int first = arr[0];
+        for (int i = 1; i < size; i++) {
+            arr[i - 1] = arr[i];
+        }
+        size--;
+        return first;
+    }
+
+    
+    public int peek() {
+        return (size == 0) ? -1 : arr[0];
+    }
+
+   
+    public int pop() {
+        if (size == 0) return -1;
+        return arr[--size];
+    }
+
+  
+    public void printList() {
+        System.out.print("List: ");
+        for (int i = 0; i < size; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+   
+    public static void main(String[] args) {
+        ArrayLinkedListSimulation list = new ArrayLinkedListSimulation(3);
+
+      
+        list.add(5);
+        list.add(10);
+        list.add(15);
+        list.printList();
+
+      
+        list.add(20);
+        list.printList();
+
+      
+        System.out.println("Peek: " + list.peek());
+
+       
+        System.out.println("Polled: " + list.poll());
+        list.printList();
+
+     
+        System.out.println("Popped: " + list.pop());
+        list.printList();
+
+        
+        list.pop();
+        list.pop();
+        System.out.println("Peek empty: " + list.peek());
+        System.out.println("Poll empty: " + list.poll());
+        System.out.println("Pop empty: " + list.pop());
+    }
+}
+
